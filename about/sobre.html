@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVigia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- lado esquerdo -->
+            <div class="nav-logo">
+                <a href="#">
+                    <img src="imagens/logo_minimalista.png" alt="EcoVigia" class="logo-image" draggable="false">
+                </a>
+            </div>
+
+            <!--  lado direito -->
+            <div class="nav-menu">
+                <a href="#" class="nav-link">Como o EcoVigia funciona?</a>
+                <a href="#" class="nav-link">Infos</a>
+                <a href="login/login.html" class="nav-login">
+                    <img src="imagens/login_icon.png" alt="Login">
+                </a>
+            </div>
+
+            <!-- Botão hamburger para mobile -->
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal com banner -->
+    <main class="content">
+        <section class="banner-section">
+            <div class="container-banner">
+                <img src="imagens/banner.png" alt="ECOVIGIA" class="banner-image">
+            </div>
+            <div class="wave-divider">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Seção de introdução -->
+        <section class="intro-section">
+            <div class="intro-wrapper">
+                <div>
+                    <img src="imagens/aparelho.png" alt="Imagem do Aparelho" class="vigia-image">
+                </div>
+                <div class="intro-container background-primary">
+                    <h1>Bem-vindo ao EcoVigia</h1>
+                    <p>Somos uma plataforma dedicada ao monitoramento ambiental e sustentabilidade. Nossa missão é proteger o meio ambiente através de tecnologia inovadora e conscientização.</p>
+                    <button class="cta-button">Saiba Mais</button>
+                </div>
+            </div>
+            <div class="wave-divider-brown inverted">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+        </section>
+
+        <section class="ongs-section">
+            <div class="ongs-wrapper">
+                <div class="ongs-container background-secondary">
+                    <h1>ONGS</h1>
+                    <br>
+                    <p>Nossos sensores monitoram continuamente o ambiente, detectando atividades suspeitas, como ruídos de máquinas, vibrações de escavação ou contaminação da água.</p>
+                </div>
+                <div>
+                    <img src="imagens/acre.png" alt="Representação do Acre">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Opiniões -->
+        <section class="opinions-section">
+            <div class="opinions-container">
+                <div class="testimonial-carousel">
+                    <div class="testimonial-item">
+                        <div class="testimonial-header">
+                            <img src="imagens/carrossel/bryan.jpg" alt="Autor do Comentário" class="testimonial-author-img">
+                            <p class="testimonial-author">Bryan Dias</p>
+                        </div>
+                        <p class="testimonial-text">Contratamos a EcoVigia para apoiar as ações da nossa ONG e a experiência tem sido excelente.
+                        A equipe demonstra grande profissionalismo, atenção e profundo conhecimento técnico.</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="testimonial-header">
+                            <img src="imagens/carrossel/luca.jpg" alt="Autor do Comentário" class="testimonial-author-img">
+                            <p class="testimonial-author">Luca Valduga</p>
+                        </div>
+                        <p class="testimonial-text">A EcoVigia mostrou grande profissionalismo e compromisso ambiental. Suas soluções eficientes fortaleceram o trabalho da ONG e elevaram a qualidade dos projetos.</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="testimonial-header">
+                            <img src="imagens/carrossel/sagaz.jpg" alt="Autor do Comentário" class="testimonial-author-img">
+                            <p class="testimonial-author">Gustavo Sagaz</p>
+                        </div>
+                        <p class="testimonial-text">Contratei a empresa recentemente e só me impressiono a cada dia. O atendimento é perfeito. Incrível como a tecnologia pode ser usada para o bem. O EcoVigia é a prova disso.</p>
+                    </div>
+                </div>
+                <div class="carousel-navigation">
+                    <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <img src="imagens/logo_extendida_verde.png" alt="Logo EcoVigia" draggable="false">
+                <p>&copy; 2024 EcoVigia. Todos os direitos reservados.</p>
+            </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
