@@ -39,71 +39,98 @@ document.addEventListener('click', (event) => {
 // Navbar scroll effect - DETECTA QUANDO COMEÇA A INTRO SECTION
 window.addEventListener('scroll', () => {
     const introSection = document.querySelector('.intro-section');
-    const introSectionTop = introSection.offsetTop;
-    
-    // Se o scroll passar do início da intro section, adiciona a classe scrolled
-    if (window.scrollY > introSectionTop - 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+    if (introSection) {
+        const introSectionTop = introSection.offsetTop;
+        
+        // Se o scroll passar do início da intro section, adiciona a classe scrolled
+        if (window.scrollY > introSectionTop - 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
     }
 });
 
 // Também verificar na carga da página
 window.addEventListener('load', () => {
     const introSection = document.querySelector('.intro-section');
-    const introSectionTop = introSection.offsetTop;
-    
-    if (window.scrollY > introSectionTop - 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+    if (introSection) {
+        const introSectionTop = introsection.offsetTop;
+        
+        if (window.scrollY > introSectionTop - 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
     }
 });
 
-// Carrossel de Opiniões
-const carousel = document.querySelector('.testimonial-carousel');
-const items = document.querySelectorAll('.testimonial-item');
-const prevBtn = document.querySelector('.prev-btn');
-const nextBtn = document.querySelector('.next-btn');
-const dots = document.querySelectorAll('.dot');
+document.addEventListener('DOMContentLoaded', () => {
+    function initializeCarousel(containerSelector, itemSelector, prevBtnSelector, nextBtnSelector, dotsContainerSelector) {
+        const container = document.querySelector(containerSelector);
+        if (!container) return;
 
-let currentIndex = 0;
+        const items = container.querySelectorAll(itemSelector);
+        const prevBtn = container.querySelector(prevBtnSelector);
+        const nextBtn = container.querySelector(nextBtnSelector);
+        const dotsContainer = container.querySelector(dotsContainerSelector);
 
-function updateCarousel() {
-    const prevIndex = (currentIndex - 1 + items.length) % items.length;
-    const nextIndex = (currentIndex + 1) % items.length;
+        if (items.length === 0 || !prevBtn || !nextBtn || !dotsContainer) return;
 
-    items.forEach((item, index) => {
-        item.classList.remove('active', 'prev', 'next');
-        dots[index].classList.remove('active');
+        let dots = dotsContainer.querySelectorAll('.dot');
 
-        if (index === currentIndex) {
-            item.classList.add('active');
-            dots[index].classList.add('active');
-        } else if (index === prevIndex) {
-            item.classList.add('prev');
-        } else if (index === nextIndex) {
-            item.classList.add('next');
+        // Se os pontos não existirem no HTML, crie-os
+        if (dots.length === 0) {
+            items.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                dotsContainer.appendChild(dot);
+            });
+            dots = dotsContainer.querySelectorAll('.dot');
         }
-    });
-}
 
-prevBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex - 1 + items.length) % items.length;
-    updateCarousel();
-});
+        let currentIndex = 0;
 
-nextBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex + 1) % items.length;
-    updateCarousel();
-});
+        function updateCarousel() {
+            const prevIndex = (currentIndex - 1 + items.length) % items.length;
+            const nextIndex = (currentIndex + 1) % items.length;
 
-dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-        currentIndex = index;
+            items.forEach((item, index) => {
+                item.classList.remove('active', 'prev', 'next');
+                if (index === currentIndex) item.classList.add('active');
+                else if (index === prevIndex) item.classList.add('prev');
+                else if (index === nextIndex) item.classList.add('next');
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentIndex) dot.classList.add('active');
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % items.length;
+            updateCarousel();
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateCarousel();
+            });
+        });
+
         updateCarousel();
-    });
-});
+    }
 
-updateCarousel();
+    // Inicializa o carrossel de depoimentos (sem alterar o index.html)
+    initializeCarousel('.opinions-container', '.testimonial-item', '.prev-btn', '.next-btn', '.carousel-dots');
+
+    // Inicializa o carrossel de sensores
+    initializeCarousel('.sensor-carousel-section', '.carousel-item', '.prev-btn', '.next-btn', '.carousel-dots');
+});

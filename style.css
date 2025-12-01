@@ -261,7 +261,6 @@ width: 0;
 
 /* Intro */
 .intro-section {
-    background-color: var(--background-color);
     width: 100%;
 }
 
@@ -382,10 +381,8 @@ font-weight: 600;
 /* checkbix */
 .remember-me input[type="checkbox"] {
     appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    width: 2px; 
-    height: 14px; 
+    width: 2px ; 
+    height: 2px; 
     border: 2px solid var(--background-color);
     border-radius: 2px;
     background-color: transparent;
@@ -438,6 +435,53 @@ font-weight: 600;
 
 .footer P {
     font-size: 0.5rem;
+}
+
+/* PAGINA SOBRE --------------------------------- */
+/* Seção Funcionamento */
+.funcionamento-section {
+    background-color: var(--primary-color);
+    width: 100%;
+    position: relative;
+    padding: 140px 20px;
+    color: var(--text-light);
+    display: flex;
+}
+
+.funcionamento-section img {
+    max-width: 20rem;
+    height: auto;
+    margin-right: 8rem;
+    user-select: none;
+}
+
+.funcionamento-section .wave-divider .shape-fill {
+    fill: var(--secondary-color);
+    stroke-width: 5px;
+}
+
+
+.container-funcionamento {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.container-funcionamento h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.container-funcionamento p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-family: 'Inter', sans-serif;
+}
+
+.brown-background {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
 }
 
 
@@ -733,6 +777,10 @@ padding: 0 15px;
     color: var(--background-color);
 }
 
+.login-container input[type="checkbox"] {
+    padding: 0.5rem 0.5rem !important;
+}
+
 .login-form input {
     width: 100%;
     padding: 0.8rem 1rem;
@@ -740,6 +788,7 @@ padding: 0 15px;
     border-radius: 8px;
     font-size: 1rem;
     box-sizing: border-box;
+    font-family: var(--font-family);
 }
 
 .forgot-password {
@@ -882,6 +931,127 @@ padding: 0 15px;
     z-index: 5;
 }
 
+
+/* Sensor Carousel */
+.sensor-carousel-section {
+    width: 100%;
+    padding: 40px 0;
+    text-align: center;
+    position: relative;
+}
+
+.sensor-carousel-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-light);
+}
+
+.sensor-carousel {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin: 0 auto;
+}
+
+.sensor-carousel .carousel-item {
+    background-color: transparent;
+    padding: 1rem;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+    visibility: hidden;
+}
+
+.sensor-carousel .carousel-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.sensor-carousel .carousel-item.prev,
+.sensor-carousel .carousel-item.next,
+.sensor-carousel .carousel-item.active {
+    visibility: visible;
+}
+
+.sensor-carousel .carousel-item.prev {
+    left: 25%;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.6;
+    z-index: 5;
+}
+
+.sensor-carousel .carousel-item.active {
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    z-index: 10;
+}
+
+.sensor-carousel .carousel-item.next {
+    left: 75%;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.6;
+    z-index: 5;
+}
+
+.sensor-carousel-section .carousel-navigation {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 20;
+    padding: 0 1rem;
+}
+
+.sensor-carousel-section .prev-btn,
+.sensor-carousel-section .next-btn {
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.sensor-carousel-section .prev-btn:hover,
+.sensor-carousel-section .next-btn:hover {
+    transform: scale(1.2);
+}
+
+.sensor-carousel-section .carousel-dots {
+    text-align: center;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 20;
+}
+
+.sensor-carousel-section .dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 0; /* Transforma em quadrado */
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.sensor-carousel-section .dot.active {
+    background-color: #fff;
+}
+
 .testimonial-header {
     display: flex;
     align-items: center;
@@ -939,4 +1109,74 @@ padding: 0 15px;
 
 .dot.active {
     background-color: #fff;
+}
+/* Sensor Carousel */
+.sensor-carousel-section {
+    width: 100%;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.sensor-carousel-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--secondary-color);
+}
+
+.sensor-carousel {
+    position: relative;
+    width: 100%;
+    height: 350px; /* Ajuste a altura conforme necessário */
+    margin: 0 auto;
+}
+
+.sensor-carousel .carousel-item {
+    background-color: transparent;
+    padding: 1rem;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 300px; /* Largura do item */
+    height: 300px; /* Altura do item */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+    visibility: hidden;
+}
+
+.sensor-carousel .carousel-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sensor-carousel .carousel-item.prev,
+.sensor-carousel .carousel-item.next,
+.sensor-carousel .carousel-item.active {
+    visibility: visible;
+}
+
+.sensor-carousel .carousel-item.prev {
+    left: 25%;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.6;
+    z-index: 5;
+}
+
+.sensor-carousel .carousel-item.active {
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    z-index: 10;
+}
+
+.sensor-carousel .carousel-item.next {
+    left: 75%;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.6;
+    z-index: 5;
 }
